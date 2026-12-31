@@ -1,0 +1,9 @@
+.work/
+out/
+*.apk
+*.idsig
+*.p12
+*.pem
+*.keystore
+*.bak
+*.old
