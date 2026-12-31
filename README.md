@@ -1,7 +1,8 @@
 # 应用跟随 · apptrigger
 
 打开指定的 App 时，自动在 Termux 里拉起一个本地服务；离开该 App 满宽限（默认 5 分钟）或熄屏宽限到点后自动收掉。**不开无障碍**，前台检测走 Shizuku，命令与回执走 Termux。
-个人是配合rikkahub（一个AI前端应用）使用，在每次打开这个应用之后启动termux的mcp服务，离开应用后隔一段时间且对话已经结束则会关闭mcp服务。
+
+个人是配合 RikkaHub（一个 AI 聊天前端）用的：每次打开这个 App 后自动拉起 Termux 里的 MCP 服务，离开后过了宽限时间、且对话已经结束，再把它收掉。
 
 > 个人自用项目（v0.20 / 1533）。代码与设计文档开放出来供参考；作者只维护自己手机上的那套配置，**没有做通用化适配的承诺**。想用在你自己机器上，请看下面「改成你自己的配置」。
 >
@@ -46,8 +47,11 @@ build.sh                 打包脚本（aapt2 + javac + d8 + apksigner）
 | `src/com/ys/apptrigger/ResultScanner.java` | `SHARED_DIR`、`LOG_FILE` | 结果目录 / 镜像文件 / 日志位置（记得 Termux 也能读写） |
 | `scripts/mcps-common.sh` | `LOG`、`SHARED_DIR`、`MIRROR`、`LOCK_FILE`、`PORT` | 与上面保持一致 |
 | `scripts/mcps-common.sh` 等 | `pgrep -f "python3 .*/test_mcp\.py"`、`/dev/tcp/127.0.0.1/4060` | 换成你服务的进程匹配方式与端口 |
+| `scripts/mcps-up.sh` | `nohup python3 "$HOME/test_mcp.py"` | 启动命令，换成你要拉起的服务 |
 | `FgUserService.java` | `RIKKA_PKG`、`GEN_SVC_NAME` | 「生成中不收」用的；不想要这套行为可以把相关判断去掉 |
 | `AndroidManifest.xml` | `package`、`<queries>` | 包名随意 |
+
+> 说明：`scripts/` 里这 7 个脚本默认配的是作者自己的 `~/ml/test_mcp.py`（一个本地 MCP 服务，监听 4060，7 个工具）——**那个服务不在本仓库里**。脚本里真正通用、能抄的是协议和状态机：flock 串行、`generation` 校验、退出码语义、三条件健康检查；换成你自己的服务时改上面表里那几行即可。
 
 **脚本协议**（设计文档 §5/§6 有完整说明）：
 
@@ -60,8 +64,10 @@ build.sh                 打包脚本（aapt2 + javac + d8 + apksigner）
 没有 Gradle。`build.sh` 直接调 `aapt2` / `javac` / `d8` / `zipalign` / `apksigner`：
 
 ```bash
-# 需要：JDK（javac 8 target）、Android build-tools（aapt2、d8、zipalign、apksigner）
+# 需要：JDK（javac 8 target）、Android build-tools（aapt2、zipalign、apksigner；d8 一般和 build-tools 一起）
 #       android.jar（platform 35）
+# 没有的话用 Android Studio 的 SDK Manager 装，或命令行：
+#   sdkmanager "platforms;android-35" "build-tools;35.0.0"
 export ANDROID_JAR=/path/to/android-35/android.jar
 export AAPT2=/path/to/aapt2
 # 可选：签名（不设就只产 unsigned.apk）
@@ -92,4 +98,8 @@ Termux 侧：把 `scripts/mcps-*.sh` 放到 `~/ml/`，`chmod 700`（Termux 的 R
 
 ## License
 
-MIT，见 [LICENSE](LICENSE)。
+本仓库自家代码 MIT，见 [LICENSE](LICENSE)。
+
+`libs/` 下的三个 Shizuku jar（`shizuku-api` / `shizuku-aidl` / `shizuku-provider` 13.1.5）来自
+[RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku)，采用 Apache License 2.0，
+见 [libs/NOTICE](libs/NOTICE) 和 [libs/LICENSE-APACHE-2.0](libs/LICENSE-APACHE-2.0)。
