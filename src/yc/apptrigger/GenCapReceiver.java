@@ -1,4 +1,4 @@
-package com.ys.apptrigger;
+package yc.apptrigger;
 
 import com.ys.kit.Logs;
 
@@ -9,7 +9,7 @@ import android.content.SharedPreferences;
 
 /** v0.18：等 RikkaHub 生成结束的 40 分钟硬上限闹钟（一次性，不是轮询）。到点由 WatchService 核对 token 再决定 */
 public class GenCapReceiver extends BroadcastReceiver {
-    static final String ACTION_GEN_CAP = "com.ys.apptrigger.GEN_CAP";
+    static final String ACTION_GEN_CAP = "yc.apptrigger.GEN_CAP";
     static final String EXTRA_TOKEN = "token";
 
     @Override

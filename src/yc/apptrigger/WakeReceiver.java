@@ -1,4 +1,4 @@
-package com.ys.apptrigger;
+package yc.apptrigger;
 
 import com.ys.kit.Logs;
 
@@ -9,7 +9,7 @@ import android.content.SharedPreferences;
 
 /** CommandCoordinator 的 wakeup 闹钟（opMaxLife / 重试 / 补偿限速）：到点叫协调器检查一次 */
 public class WakeReceiver extends BroadcastReceiver {
-    static final String ACTION_WAKEUP = "com.ys.apptrigger.WAKEUP";
+    static final String ACTION_WAKEUP = "yc.apptrigger.WAKEUP";
 
     @Override
     public void onReceive(Context ctx, Intent intent) {

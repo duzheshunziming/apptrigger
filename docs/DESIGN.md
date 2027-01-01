@@ -10,7 +10,7 @@
 
 ## 0. 它是什么
 
-自己用的小安卓应用（包名 `com.ys.apptrigger`）：检测前台 App（目标 = RikkaHub），进入时通过 Termux 的 `RUN_COMMAND` 拉起一个 Python 服务（`~/test_mcp.py`，监听 127.0.0.1:4060），离开满宽限（默认 5 分钟）后收掉。不开无障碍。
+自己用的小安卓应用（包名 `yc.apptrigger`）：检测前台 App（目标 = RikkaHub），进入时通过 Termux 的 `RUN_COMMAND` 拉起一个 Python 服务（`~/test_mcp.py`，监听 127.0.0.1:4060），离开满宽限（默认 5 分钟）后收掉。不开无障碍。
 
 - **目标 A（可靠性）**：最终收敛到正确的期望状态——允许命令重复执行、回执迟到、进程重建。
 - **目标 B（12:57 根因）**：Termux 为什么偶尔没执行 RUN_COMMAND。与 A 独立，仍没结论（挂了任务/Intent 丢了就没送到）。
@@ -387,7 +387,7 @@ L1 请求已发出（startService 无异常，不作依据）→ L2 脚本执行
 
 - `bash ~/ml/apptrigger/build.sh` 只是壳，真正是 `~/ml/kit/build.sh`（javac + d8 + aapt2 + zipalign + apksigner）
 - 工具链 `~/reticle-tc`：`lib/android.jar`（platform 35）、`bin/aapt2`、d8（`LD_LIBRARY_PATH=$TC/bin`）
-- 签名：`~/ml/kit/keys/ys.p12` + `key.env`（ys 统一钥匙，不换）
+- 签名：`~/ml/kit/keys/yc.p12` + `key.env`（yc 统一钥匙，不换）
 - `VERSION`：第一行 versionName（如 `0.20`），第二行 versionCode（如 `1533`）；只升不降
 - minSdk 30 / targetSdk 35；无 AndroidX；依赖 jar 在 `libs/`（Shizuku api/aidl/provider 13.1.5）
 

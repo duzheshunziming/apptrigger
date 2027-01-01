@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.ys.apptrigger">
+    package="yc.apptrigger">
 
     <!-- Termux RUN_COMMAND 是危险级自定义权限，必须自己声明，装完还要 pm grant -->
     <uses-permission android:name="com.termux.permission.RUN_COMMAND" />
@@ -54,7 +54,7 @@
 
         <provider
             android:name="rikka.shizuku.ShizukuProvider"
-            android:authorities="com.ys.apptrigger.shizuku"
+            android:authorities="yc.apptrigger.shizuku"
             android:multiprocess="false"
             android:enabled="true"
             android:exported="true"

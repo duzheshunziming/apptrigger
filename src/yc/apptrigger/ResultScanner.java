@@ -1,4 +1,4 @@
-package com.ys.apptrigger;
+package yc.apptrigger;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;

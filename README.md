@@ -79,7 +79,7 @@ bash build.sh                       # → out/apptrigger.apk
 
 ```bash
 adb install -r out/apptrigger.apk
-adb shell pm grant com.ys.apptrigger com.termux.permission.RUN_COMMAND
+adb shell pm grant yc.apptrigger com.termux.permission.RUN_COMMAND
 # 再给：所有文件访问权限（MANAGE_EXTERNAL_STORAGE）、使用情况访问、Shizuku 授权
 ```
 

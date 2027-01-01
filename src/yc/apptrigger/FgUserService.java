@@ -1,4 +1,4 @@
-package com.ys.apptrigger;
+package yc.apptrigger;
 
 import android.content.Context;
 import android.os.Binder;

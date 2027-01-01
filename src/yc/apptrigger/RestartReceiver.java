@@ -1,4 +1,4 @@
-package com.ys.apptrigger;
+package yc.apptrigger;
 
 import com.ys.kit.Logs;
 
@@ -9,7 +9,7 @@ import android.content.SharedPreferences;
 
 /** 「卡片被划掉之后重新启动服务」那个闹钟的接收器 */
 public class RestartReceiver extends BroadcastReceiver {
-    static final String ACTION_RESTART = "com.ys.apptrigger.RESTART";
+    static final String ACTION_RESTART = "yc.apptrigger.RESTART";
 
     @Override
     public void onReceive(Context ctx, Intent intent) {

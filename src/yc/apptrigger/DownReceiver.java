@@ -1,4 +1,4 @@
-package com.ys.apptrigger;
+package yc.apptrigger;
 
 import com.ys.kit.Logs;
 
@@ -9,7 +9,7 @@ import android.content.SharedPreferences;
 
 /** 熄屏宽限到点的那个闹钟：走统一入口（Coordinator 的 desired=DOWN）。只响一次，不是轮询 */
 public class DownReceiver extends BroadcastReceiver {
-    static final String ACTION_DOWN_ALARM = "com.ys.apptrigger.DOWN_ALARM";
+    static final String ACTION_DOWN_ALARM = "yc.apptrigger.DOWN_ALARM";
 
     @Override
     public void onReceive(Context ctx, Intent intent) {
